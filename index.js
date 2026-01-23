@@ -10,7 +10,8 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
-  // TODO
+  let firstItem = array.shift();
+  return firstItem;
 }
 
 /**
@@ -25,7 +26,8 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
-  // TODO
+  let lastItem = array.pop();
+  return lastItem;
 }
 
 /**
@@ -42,7 +44,15 @@ export function getLast(array) {
  * getFirstLast([42]); // [42]
  */
 export function getFirstLast(array) {
-  // TODO
+  let first = array[0];
+  let last = array[array.length - 1];
+  if (array.length === 0) {
+    return [];
+  } else if (array.length === 1) {
+    return array;
+  } else {
+    return [first, last];
+  }
 }
 
 /**
@@ -59,7 +69,15 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
-  // TODO
+  let firstWord = str1[0];
+  let secondWord = str2[0];
+  if (str1.length === 0 || str2.length === 0) {
+    return false;
+  } else if (firstWord[0] === secondWord[0]) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -74,7 +92,12 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
-  // TODO
+  if (numbers.length === 0) {
+    return [];
+  } else {
+    let multipliedNumbers = numbers.map((number) => number * 5);
+    return multipliedNumbers;
+  }
 }
 
 /**
@@ -95,7 +118,22 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
-  // TODO
+  if (words.length === 0) {
+    return [];
+  }
+  let newArray = [];
+  for (let i = 0; i < words.length; i++) {
+    let currentWord = words[i];
+    let lastLetter = currentWord[currentWord.length - 1];
+    let newWords;
+    if (lastLetter === `s`) {
+      newWords = currentWord + `es`;
+    } else {
+      newWords = currentWord + `s`;
+    }
+    newArray.push(newWords);
+  }
+  return newArray;
 }
 
 /**
@@ -112,7 +150,17 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
-  // TODO
+  let studentsPresent = 0;
+  if (attendance.length === 0) {
+    return 0;
+  }
+  for (let i = 0; i < attendance.length; i++) {
+    let currentStudent = attendance[i];
+    if (currentStudent === true) {
+      studentsPresent++;
+    }
+  }
+  return studentsPresent;
 }
 
 /**
@@ -128,7 +176,18 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
-  // TODO
+  if (sentence.length === 0) {
+    return null;
+  }
+  let longest = sentence[0];
+  for (let i = 0; i < sentence.length; i++) {
+    let currentWord = sentence[i];
+
+    if (currentWord.length > longest.length) {
+      longest = currentWord;
+    }
+  }
+  return longest;
 }
 
 /**
@@ -145,7 +204,19 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
-  // TODO
+  if (playlist.length === 0) {
+    return -1;
+  } else if (!playlist.includes(song)) {
+    return -1;
+  }
+  let correctSongIndex = 0;
+  for (let i = 0; i < playlist.length; i++) {
+    let currentSong = playlist[i];
+    if (currentSong === song) {
+      correctSongIndex = i;
+    }
+  }
+  return correctSongIndex;
 }
 
 /**
@@ -162,5 +233,18 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
-  // TODO
+  if (map.length === 0) {
+    return null;
+  }
+  const wordToFind = `spy`;
+  let coordinates = [];
+  for (let i = 0; i < map.length; i++) {
+    let items = map[i];
+    for (let j = 0; j < items.length; j++) {
+      if (items[j] === wordToFind) {
+        coordinates.push(i, j);
+      }
+    }
+  }
+  return coordinates;
 }
